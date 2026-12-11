@@ -127,6 +127,12 @@ Handler：`eval/bfcl_handler/fcft_qwen.py`（继承官方 SalesforceQwenHandler�
 只重写 `_format_prompt`，格式快照 `fcft_xlam_format.py` = `scripts/xlam_format.py` 逐字节一致）。
 registry 靠 `eval/patch_model_config.py` 幂等注入三个条目。
 
+## 训练损失曲线
+
+![训练损失曲线](logs/training_loss.png)
+
+*LoRA SFT 训练全程（20k 样本 × 2 epochs，val_size 2% 内切验证）：loss 从随机初始化快速下降并平稳收敛。*
+
 ## 已知局限（均有实测数字）
 
 1. **irrelevance 负样本缺失（已量化）**：APIGen 60k 全部 ≥1 次调用，微调后模型失去
