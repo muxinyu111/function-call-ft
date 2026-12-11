@@ -1,0 +1,23 @@
+# 模型与权重（不入库）
+models/
+saves/
+ckpts/
+*.safetensors
+*.pt
+*.bin
+
+# 数据（可再生：scripts/convert_xlam.py / scripts/prep_corpus.py）
+data/raw/
+data/llamafactory/*.jsonl
+corpus/
+*.jsonl.bak
+
+# 环境与临时
+venv*/
+__pycache__/
+*.pyc
+*.log
+logs/bfcl/
+logs/*.log
+third_party/
+.DS_Store

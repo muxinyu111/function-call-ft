@@ -1,0 +1,4 @@
+Rank,Model,Agentic Overall Acc,Web Search Summary,Web Search Base,Web Search No Snippet,Memory Summary,Memory KV,Memory Vector,Memory Recursive Summarization
+1,Qwen2.5-1.5B xlam-FT (ours),0.00%,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,Qwen2.5-1.5B-Instruct baseline (FC),0.00%,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+3,Qwen2.5-1.5B-Instruct + xlam-format (ablation),0.00%,N/A,N/A,N/A,N/A,N/A,N/A,N/A

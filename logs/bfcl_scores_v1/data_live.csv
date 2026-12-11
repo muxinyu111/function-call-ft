@@ -1,0 +1,4 @@
+Rank,Model,Live Overall Acc,AST Summary,Python Simple AST,Python Multiple AST,Python Parallel AST,Python Parallel Multiple AST,Irrelevance Detection,Relevance Detection
+1,Qwen2.5-1.5B xlam-FT (ours),65.73%,65.73%,73.64%,64.01%,50.00%,66.67%,9.50%,100.00%
+2,Qwen2.5-1.5B-Instruct baseline (FC),57.51%,57.51%,64.73%,56.70%,43.75%,25.00%,58.48%,81.25%
+3,Qwen2.5-1.5B-Instruct + xlam-format (ablation),43.89%,43.89%,60.47%,40.08%,43.75%,33.33%,72.17%,62.50%

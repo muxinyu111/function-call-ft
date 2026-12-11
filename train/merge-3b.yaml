@@ -1,0 +1,16 @@
+# 把 LoRA adapter 合并回基座，导出完整模型（供 vLLM / BFCL / Demo 使用）
+# 运行（项目根目录 function-call-ft 下）：llamafactory-cli export train/merge-3b.yaml
+# 前置：qwen2.5-3b-lora-sft.yaml 训练完成，adapter 在下面 adapter_name_or_path
+
+### model
+model_name_or_path: models/Qwen2.5-3B-Instruct
+adapter_name_or_path: saves/qwen2.5-3b-fc/lora-sft     # 对应 sft yaml 的 output_dir
+template: qwen
+finetuning_type: lora
+trust_remote_code: true
+
+### export
+export_dir: models/qwen2.5-3b-fc-merged
+export_size: 4             # 单个 safetensors 分片上限 4GB
+export_device: cpu         # 合并在 CPU 上做，不占显存
+export_legacy_format: false

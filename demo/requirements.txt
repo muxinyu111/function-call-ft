@@ -1,0 +1,6 @@
+# Gradio Demo 依赖（本地或魔搭创空间通用）
+# torch 建议按机器 CUDA 版本装对应轮子（创空间 CPU 实例用默认 CPU 轮子即可）
+gradio>=4.44.0
+transformers>=4.45.0
+accelerate>=0.34.0
+torch>=2.1.0

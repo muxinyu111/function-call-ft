@@ -1,0 +1,53 @@
+# Qwen2.5-3B-Instruct + APIGen(xlam) 函数调用 LoRA SFT 配置（12G 显存约束，备选模型）
+# 运行（项目根目录 function-call-ft 下）：llamafactory-cli run train/qwen2.5-3b-lora-sft.yaml
+# 前置：modelscope download --model Qwen/Qwen2.5-3B-Instruct --local_dir models/Qwen2.5-3B-Instruct
+# 与 1.5B 配置的差异只有：模型路径、batch 4 x accum 4（等效 batch 一致）、output_dir
+# 注意：不写 eval_strategy 等训练中外部评测字段，避免 LLaMA-Factory 新旧版本字段名差异报错
+
+### model
+model_name_or_path: models/Qwen2.5-3B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.1
+
+### dataset
+dataset: xlam_fc_train
+dataset_dir: data/llamafactory
+template: qwen
+cutoff_len: 4096           # 实测 token p99=1414 / max=2640，4096 零截断
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 16
+dataloader_num_workers: 4
+
+### output
+output_dir: saves/qwen2.5-3b-fc/lora-sft
+logging_steps: 10
+save_steps: 500
+plot_loss: true
+overwrite_output_dir: true
+report_to: none            # 不接 wandb/tensorboard，避免 GPU 机器上交互式登录卡住
+
+### train
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 5.0e-5
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+gradient_checkpointing: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+
+### eval
+# 只内切 2% 验证集配合 plot_loss 画 loss 曲线，不用外部 eval_dataset
+val_size: 0.02
+per_device_eval_batch_size: 4

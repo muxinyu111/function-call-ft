@@ -1,0 +1,31 @@
+{
+  "source": "data\\raw\\xlam_function_calling_60k.json",
+  "seed": 42,
+  "n_train": 20000,
+  "n_val": 500,
+  "train_answers_dist": {
+    "1": 9487,
+    "2": 8474,
+    "3": 1571,
+    "4": 348,
+    "5": 70,
+    "6": 24,
+    "7": 8,
+    "8": 2,
+    "9": 7,
+    "10": 4,
+    "11": 2,
+    "12": 2,
+    "30": 1
+  },
+  "audit": {
+    "extra_args": 111
+  },
+  "char_len": {
+    "p50": 2210,
+    "p90": 3496,
+    "p99": 4949,
+    "max": 9239
+  },
+  "format_version": "xlam-fc-qwen-sft-v1"
+}
