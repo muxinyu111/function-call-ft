@@ -72,6 +72,13 @@ ENTRIES = (
         "local://fc-ft/models/qwen2.5-1.5b-fc-merged",
         "FcFtQwenHandler",
     )
+    + _entry(
+        "fcft-xlam-qwen2.5-1.5b-v2",
+        "fcft-xlam-qwen2.5-1.5b-v2",
+        "Qwen2.5-1.5B xlam-FT v2 (negatives-mixed)",
+        "local://fc-ft/models/qwen2.5-1.5b-fc-v2-merged",
+        "FcFtQwenHandler",
+    )
 )
 
 
